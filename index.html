@@ -492,7 +492,7 @@ function setLang(l){
   $$('.gal-cell img').forEach(im => { im.alt = GAL[im.parentNode.dataset.i][l==='en'?3:2]; });
   renderGift();
   if($('#lb').classList.contains('open')) $('#lb-caption').textContent = GAL[cur][L==='en'?3:2];
-  try{ localStorage.setItem('wlang', l); }catch(e){}
+  
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
@@ -621,8 +621,7 @@ onScroll();
 /* ── start: προεπιλογή ελληνικά (αν ο επισκέπτης έχει επιλέξει EN, θυμάται την επιλογή) · καρτέλα δώρου από ζώνη ώρας ── */
 let tz=''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
 gTab = (tz && tz!=='Europe/Athens') ? 'intl' : 'gr';
-let saved=null; try{ saved = localStorage.getItem('wlang'); }catch(e){}
-setLang(saved === 'en' ? 'en' : 'el');
+setLang('el');
 </script>
 </body>
 </html>
